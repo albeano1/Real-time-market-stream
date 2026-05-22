@@ -1,0 +1,6 @@
+aiokafka==0.11.0
+redis==5.0.8
+structlog==24.4.0
+fastapi==0.115.0
+uvicorn==0.30.6
+jsonschema==4.23.0

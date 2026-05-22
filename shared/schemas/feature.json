@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "feature.json",
+  "type": "object",
+  "required": ["symbol", "timestamp", "features", "schema_version"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "symbol": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "features": {
+      "type": "object",
+      "required": ["return_1s", "return_5s", "vol_30s", "vwap_dist", "spread_bps"],
+      "properties": {
+        "return_1s": { "type": "number" },
+        "return_5s": { "type": "number" },
+        "vol_30s": { "type": "number" },
+        "vwap_dist": { "type": "number" },
+        "spread_bps": { "type": "number" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

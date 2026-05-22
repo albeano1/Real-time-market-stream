@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "execution.json",
+  "type": "object",
+  "required": [
+    "symbol",
+    "timestamp",
+    "side",
+    "qty",
+    "fill_price",
+    "slippage_bps",
+    "realized_pnl",
+    "position_qty",
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "symbol": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "side": { "type": "integer", "enum": [-1, 0, 1] },
+    "qty": { "type": "number", "exclusiveMinimum": 0 },
+    "fill_price": { "type": "number", "exclusiveMinimum": 0 },
+    "slippage_bps": { "type": "number" },
+    "realized_pnl": { "type": "number" },
+    "position_qty": { "type": "number" },
+    "source": { "type": "string", "enum": ["auto", "manual"] },
+    "cash_after": { "type": "number" }
+  },
+  "additionalProperties": false
+}

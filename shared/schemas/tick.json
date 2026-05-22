@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "tick.json",
+  "type": "object",
+  "required": ["symbol", "price", "size", "timestamp", "source", "schema_version"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "symbol": { "type": "string", "minLength": 1 },
+    "price": { "type": "number", "exclusiveMinimum": 0 },
+    "size": { "type": "number", "minimum": 0 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "enum": ["trade", "quote"] },
+    "bid": { "type": "number" },
+    "ask": { "type": "number" }
+  },
+  "additionalProperties": false
+}
